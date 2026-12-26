@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'detector_3d_node = tb3_vision_3d.detector_3d_node:main',
+            'visual_servo_node = tb3_vision_3d.visual_servo_node:main',
         ],
     },
 )
