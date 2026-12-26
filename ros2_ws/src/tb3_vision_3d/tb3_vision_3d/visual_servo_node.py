@@ -140,12 +140,13 @@ def main():
     node = VisualServoNode()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
     finally:
-        node.send_cmd(0.0, 0.0)
-        node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            node.send_cmd(0.0, 0.0)
+            node.destroy_node()
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':
